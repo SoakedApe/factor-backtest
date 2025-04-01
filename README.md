@@ -1,5 +1,9 @@
 # factor-backtest
 
+![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
+![Tests](https://img.shields.io/badge/tests-passing-brightgreen.svg)
+
 Fama-French 3-factor model for portfolio return attribution. Decomposes
 a long-only equity portfolio return into alpha, market beta, size (SMB),
 and value (HML) contributions.

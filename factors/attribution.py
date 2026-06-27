@@ -52,7 +52,7 @@ def rolling_alpha(portfolio_returns: pd.Series,
             exp = compute_factor_exposures(port_w, fact_w)
             alphas.append(exp["alpha"])
             idx.append(dates[i])
-        except Exception:
+        except (ValueError, np.linalg.LinAlgError):
             pass
 
     return pd.Series(alphas, index=idx, name="rolling_alpha")

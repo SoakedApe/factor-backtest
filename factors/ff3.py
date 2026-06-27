@@ -16,9 +16,9 @@ def load_ff3_factors(start: str, end: str) -> pd.DataFrame:
     """
     raw = web.DataReader("F-F_Research_Data_Factors_daily", "famafrench",
                           start=start, end=end)[0]
-    df  = raw.copy()
+    df = raw.copy()
     df.index = pd.to_datetime(df.index.astype(str))
-    df  = df / 100  # convert from % to decimal
+    df = df / 100  # convert from % to decimal
     df.index.name = "Date"
     return df
 
@@ -31,6 +31,11 @@ def compute_factor_exposures(portfolio_returns: pd.Series,
     Returns dict with: alpha (annualised), beta_mkt, beta_smb, beta_hml,
     t-stats, p-values, r_squared.
     """
+    portfolio_returns, factors = portfolio_returns.align(factors, join="inner")
+    if len(portfolio_returns) == 0:
+        raise ValueError("No overlapping dates between portfolio_returns and factors.")
+    if len(portfolio_returns) < 10:
+        raise ValueError(f"Need at least 10 observations, got {len(portfolio_returns)}.")
     excess_ret = portfolio_returns.values - factors["RF"].values
     X = add_constant(factors[["Mkt-RF", "SMB", "HML"]].values)
     model  = OLS(excess_ret, X).fit()

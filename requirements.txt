@@ -1,0 +1,6 @@
+pandas
+numpy
+pandas-datareader
+statsmodels
+scipy
+pytest

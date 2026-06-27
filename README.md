@@ -39,7 +39,7 @@ decomp = decompose_returns(portfolio_returns, factors)
 
 ## Data source
 
-Ken French Data Library (free, no API key required).
+Ken French Data Library.
 Accessed via `pandas-datareader`.
 
 ## Quick start

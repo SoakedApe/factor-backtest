@@ -1,23 +1,17 @@
 # factor-backtest
 
+[![CI](https://github.com/JanBoend/factor-backtest/actions/workflows/ci.yml/badge.svg)](https://github.com/JanBoend/factor-backtest/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10+-blue.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
-![Tests](https://img.shields.io/badge/tests-passing-brightgreen.svg)
 
-Fama-French 3-factor model for portfolio return attribution. Decomposes
-a long-only equity portfolio return into alpha, market beta, size (SMB),
-and value (HML) contributions.
-
-## Factors
+Fama-French 3-factor attribution for a long-only equity portfolio: how much of the return is market beta, size, value, and how much is left over as alpha.
 
 | Factor | Meaning |
 |---|---|
 | Mkt-RF | Excess market return (beta) |
-| SMB | Small Minus Big — size premium |
-| HML | High Minus Low — value premium |
-| Alpha | Return unexplained by factors |
-
-## Example
+| SMB | Small minus big — size premium |
+| HML | High minus low — value premium |
+| Alpha | Whatever the factors don't explain |
 
 ```python
 from factors.ff3 import load_ff3_factors, compute_factor_exposures
@@ -29,10 +23,7 @@ exp     = compute_factor_exposures(portfolio_returns, factors)
 #  'r_squared': 0.94, 'n_obs': 1258}
 ```
 
-Alpha of 2.4% annualised: the portfolio generated returns above what its
-factor exposures alone would predict.
-
-## Return decomposition
+2.4% annualised alpha here means the portfolio beat what its factor exposure alone would predict.
 
 ```python
 from factors.attribution import decompose_returns
@@ -41,12 +32,9 @@ decomp = decompose_returns(portfolio_returns, factors)
 # total: 18.5% = alpha 2.4% + market 11.2% + SMB 3.1% + HML 1.8% + residual 0%
 ```
 
-## Data source
+Factor data comes from the Ken French Data Library via `pandas-datareader`.
 
-Ken French Data Library.
-Accessed via `pandas-datareader`.
-
-## Quick start
+## Run it
 
 ```bash
 pip install -r requirements.txt
